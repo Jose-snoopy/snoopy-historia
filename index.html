@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Una pequeña historia de snoopy</title>
+
+  <!-- Fuente para el texto final -->
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #8fd6ff, #c8ecff);
+      font-family: system-ui, sans-serif;
+    }
+
+    .section {
+      max-width: 500px;
+      margin: 40px auto;
+      background: #ffffffee;
+      border-radius: 18px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      padding: 20px;
+      text-align: center;
+    }
+
+    .section img {
+      max-width: 100%;
+      border-radius: 16px;
+    }
+
+    .subtitle {
+      margin-top: 12px;
+      font-size: 16px;
+      color: #214b6b;
+      font-weight: 600;
+    }
+
+    .divider {
+      width: 80%;
+      height: 2px;
+      background: #c5d9e8;
+      margin: 40px auto;
+      border-radius: 20px;
+    }
+
+    /* corazones */
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      color: #ff5e9f;
+      font-size: 20px;
+      animation: floatUp 5s linear infinite;
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(0.8);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-140vh) scale(1.4);
+        opacity: 0;
+      }
+    }
+
+    /* Texto final */
+    .titulo-mano {
+      text-align: center;
+      font-family: 'Pacifico', cursive;
+      font-size: 26px;
+      color: #ff5e9f;
+      margin: 60px auto;
+      max-width: 600px;
+      line-height: 1.6;
+      padding: 0 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- AUDIO -->
+  <audio id="music" autoplay loop>
+    <source src="Talvez.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- 1 -->
+  <div class="section">
+    <img src="s1.png" alt="Snoopy triste" />
+    <div class="subtitle">Snoopy está un poco triste…</div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- 2 -->
+  <div class="section">
+    <img src="s2.png" alt="Snoopy más triste" />
+    <div class="subtitle">Se siente incluso peor…</div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- 3 -->
+  <div class="section">
+    <img src="s3.png" alt="Snoopy llorando" />
+    <div class="subtitle">Snoopy no aguanta y empieza a llorar.</div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- 4 -->
+  <div class="section">
+    <img src="s4.png" alt="Snoopy llorando fuerte" />
+    <div class="subtitle">Sigue llorando… parece no tener fin.</div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- 5 -->
+  <div class="section">
+    <img src="s5.png" alt="Snoopy riendo" />
+    <div class="subtitle">De repente… Snoopy se larga a reír 😂</div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- 6 -->
+  <div class="section">
+    <img src="s6.png" alt="Woodstock cayendo" />
+    <div class="subtitle">Todo porque Woodstock se cayó del escalón 😭😂</div>
+  </div>
+
+  <!-- MENSAJE FINAL -->
+  <div class="titulo-mano">
+    Sé que me he equivocado, lo sé y no tengo justificación, tenga yo o tú la culpa, no es importante, la cosa en ese momento y en todos era de ambos, pero te digo... Prefiero salvar nuestra relación las veces que sea necesario a comenzar desde cero con alguien que jamás amaré como te amo a ti, te hice esta pequeña historieta de Snoopy porque sé que te gusta, espero puedas verla.
+
+    <br><br>
+
+    Cualquier cosa que hayas creído deshonesta de mi parte, te juro que jamás pudo haber sido así, le conversaba a mi abuelita de nosotros en mis pensamientos y cuando estaba triste, cómo voy a poder traicionar tu confianza cuando lo único en lo que pensaba era en un futuro contigo mi niña, te quiero mucho y sabes que mucho más.
+
+    <br><br>
+
+    Te extraño, y mucho… entiendo que no quieras hablarme, te espero. Quiero conversar tantas cositas contigo y ojalá haya estado rico ese pastelito de 🌽 ❤️
+  </div>
+
+  <script>
+    // corazones animados
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.textContent = "❤";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = (14 + Math.random() * 18) + "px";
+      heart.style.animationDuration = (4 + Math.random() * 3) + "s";
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 6000);
+    }
+
+    setInterval(createHeart, 700);
+
+    // música (activar con clic)
+    const music = document.getElementById("music");
+    document.addEventListener("click", () => {
+      if (music.paused) {
+        music.play().catch(()=>{});
+      }
+    }, { once: true });
+  </script>
+
+</body>
+</html>
